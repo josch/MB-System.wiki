@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<CHRT version="1.3">
+	<CubeGrid>
+		<Scattering>
+			<DistanceExponent value="2.0"/>
+			<UncertExpansion value="1.0"/>
+		</Scattering>
+		<QueueLength value="1"/>
+		<DynamicLinearModel>
+			<OutlierOffset value="4.0"/>
+			<BayesFactorThreshold value="0.135"/>
+			<MonitorRunlength value="5"/>
+		</DynamicLinearModel>
+		<Disambiguation>
+			<Method value="prior"/>
+			<MinContext value="5" units="m"/>
+			<MaxContext value="10" units="m"/>
+		</Disambiguation>
+		<Blunders>
+			<Fixed value="10" units="m"/>
+			<UncertaintyScale value="3"/>
+			<DepthScale value="0.25"/>
+		</Blunders>
+	</CubeGrid>
+	<SuperGrid>
+		<PositionCoverageFactor value="1.96"/>
+		<MinSamples value="5"/>
+		<SampleNoiseFactor value="0.00"/>
+		<EigenvalueScale value="0.01"/>
+		<AreaBlendPoint value="30"/>
+		<AreaBlendWidth value="10"/>
+		<ResolutionEngine>
+			<Method value="density"/>
+			<!--
+				<Method value="constant"/>
+				<Resolution value="1.0"/>
+			-->
+			<!--
+				<Method value="depth"/>
+				<DepthScale value="0.05"/>
+			-->
+			<Mapping value="linear"/>
+			<!--
+				<Mapping value="dyadic"/>
+				<ResLevelOffset value="0.25"/>
+				<Mapping value="table"/>
+				<ResTable value="0.25 0.5 1.0 3.0 5.0 10.0"/>
+			-->
+		</ResolutionEngine>
+		<ParallelProcessing>
+			<Method value="threaded"/>
+			<Executable value="/Users/josch/git/CHRT/build/bin/SuperGridIngest"/>
+			<Config value="/Users/josch/data/clientserver.xml"/>
+			<!--
+				<Method value="threaded"/>
+			-->
+		</ParallelProcessing>
+	</SuperGrid>
+	<MemoryManagement>
+		<Global>
+			<VMReserveFraction value="0.25"/> <!-- Assume this fraction of VM used by other things -->
+			<StatisticsWindow value="60" units="s"/>
+			<!--<MappedFileMax value="100"/>-->
+			<DefaultQuantum value="100"/>
+			<DefaultPreallocation value="100"/>
+		</Global>
+		<SuperGrid>
+			<Quantum value="1000"/>
+		</SuperGrid>
+		<CubeGrid>
+			<Quantum value="1000"/>
+			<FileBits value="12"/>
+			<HypothesisSafetyFactor value="0.25"/><!-- Allow this fraction more space in hypothesis file -->
+		</CubeGrid>
+	</MemoryManagement>
+	<ClientServer>
+		<Client>
+			<CommandPort value="12345"/>
+			<ResultPort value="12345"/>
+			<DiscoveryPort value="12343"/>
+			<AlertThreads value="1"/>
+			<ReceiverTimeout value="1" unit="s"/>
+		</Client>
+		<Server>
+			<CommandPort value="12346"/>
+			<ResultPort value="12346"/>
+			<DiscoveryPort value="12346"/>
+			<ExecThreads value="1"/>
+           		<ReceiverTimeout value="1" unit="hr"/>
+			<BackingDir value="/Users/josch/data"/>
+			<Username value="chrt"/>
+			<Password value="chrt"/>
+            		<!-- ExternalPlugins are optional, and can be specified multiple times.
+            		<ExternalPlugins value="C:\dummy\CARIS\hips_chrt_plugin.dylib"/>
+            		<ExternalPlugins value="C:\dummy\CCOM\geocoder_chrt_plugin.dylib"/>
+           		 -->
+		</Server>
+		<DiscoveryTimeout value="2" unit="s"/>
+		<CommandTimeout value="10" unit="s"/>
+		<ResultsTimeout value="10" unit="s"/>
+		<BAGMetadataTemplate value="/Users/josch/git/CHRT/config/chrt_bag_metadata_template.xml"/>
+	</ClientServer>
+</CHRT>
