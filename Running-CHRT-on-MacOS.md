@@ -1,3 +1,5 @@
+![PatchSurveyEM122](https://mister-muffin.de/p/K2OP.png)
+
 ```
 sudo port install wget
 wget https://raw.githubusercontent.com/wiki/josch/MB-System/data.tar.xz
